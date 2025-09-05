@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastRail</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('train.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+        
+        .header {
+            background-color: #004080;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .header .top-bar {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1200px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #ffcc00;
+            padding-bottom: 10px;
+        }
+        
+        .header .logo {
+            font-weight: bold;
+            font-size: 1.5em;
+            color: #ffffff;
+        }
+        
+        .header .nav-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .header .nav-links a {
+            text-decoration: none;
+            color: #ffcc00;
+            padding: 5px 10px;
+            border: 1px solid #ffcc00;
+            border-radius: 5px;
+        }
+        
+        .header .nav-links a:hover {
+            background-color: #ffcc00;
+            color: #004080;
+        }
+        
+        .header .bottom-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+            width: 100%;
+            max-width: 1200px;
+            border-top: 1px solid #ffcc00;
+            padding-top: 10px;
+            justify-content: center;
+        }
+        
+        .header .bottom-bar a {
+            text-decoration: none;
+            color: #ffcc00;
+            padding: 5px 10px;
+            border: 1px solid #ffcc00;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .header .bottom-bar a:hover {
+            background-color: #ffcc00;
+            color: #004080;
+        }
+        
+        .container {
+            display: flex;
+            padding: 20px;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .left-section {
+            flex: 1;
+            background-color: rgb(255, 255, 255);
+            padding: 20px;
+            border-radius: 10px;
+            color: #2f4676;
+        }
+        
+        .right-section {
+            flex: 1;
+            background-color: rgba(0, 64, 128, 0.466);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: white;
+            height: 150px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 90%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        
+        .form-group button {
+            width: 90%;
+            padding: 10px;
+            background-color: #004080;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .form-group button:hover {
+            background-color: #003366;
+        }
+        /* Modal styles */
+        
+        .modal {
+            display: none;
+            /* Hidden by default */
+            position: fixed;
+            /* Stay in place */
+            z-index: 1;
+            /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%;
+            /* Full width */
+            height: 100%;
+            /* Full height */
+            background-color: rgb(0, 0, 0);
+            /* Black with transparency */
+            background-color: rgba(0, 0, 0, 0.4);
+            /* Black with transparency */
+            padding-top: 60px;
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 400px;
+            border-radius: 10px;
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        /* Contact us section */
+        
+        .contact-info {
+            font-size: 1.1em;
+            color: #ffcc00;
+            margin-top: 30px;
+        }
+        
+        .contact-info p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="top-bar">
+            <div class="logo">FASTRAIL EXCLUSIVE</div>
+            <div class="nav-links">
+                <a href="javascript:void(0);">TRAINS</a>
+                <a href="javascript:void(0);" id="loginBtn">LOGIN</a>
+                <a href="javascript:void(0);" id="registerBtn">REGISTER</a>
+                <a href="javascript:void(0);" id="agentLoginBtn">AGENT LOGIN</a>
+                <a href="javascript:void(0);" id="contactUsBtn">CONTACT US</a>
+
+                <a href="javascript:void(0);">LOYALTY</a>
+                <a href="ewallet.html" target="_blank">IRCTC eWallet</a>
+
+
+            </div>
+        </div>
+
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Left Section: Form -->
+        <div class="left-section">
+            <h2>Book Ticket</h2>
+            <form>
+                <div class="form-group">
+                    <label for="from">From</label>
+                    <input type="text" id="from" placeholder="From">
+                </div>
+                <div class="form-group">
+                    <label for="to">To</label>
+                    <input type="text" id="to" placeholder="Destination">
+                </div>
+                <div class="form-group">
+                    <label for="date">Date</label>
+                    <input type="date" id="date">
+                </div>
+                <div class="form-group">
+                    <label for="class">Class</label>
+                    <select id="class">
+                        <option value="general">General</option>
+                        <option value="ac">AC</option>
+                        <option value="sleeper">Sleeper</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="concession">Concession</label>
+                    <select id="concession">
+                        <option value="none">No Concession</option>
+                        <option value="senior">Senior Citizen</option>
+                        <option value="student">Student</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <button type="submit">Search</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Right Section: Indian Railways -->
+        <div class="right-section">
+            INDIAN RAILWAYS
+        </div>
+    </div>
+
+    <!-- Modal (Login Form) -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Login</h2>
+            <form>
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter Username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter Password">
+                </div>
+                <div class="form-group">
+                    <button type="submit">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal (Register Form) -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Register</h2>
+            <form>
+                <div class="form-group">
+                    <label for="newUsername">Username</label>
+                    <input type="text" id="newUsername" placeholder="Enter Username">
+                </div>
+                <div class="form-group">
+                    <label for="newEmail">Email</label>
+                    <input type="email" id="newEmail" placeholder="Enter Email">
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">Password</label>
+                    <input type="password" id="newPassword" placeholder="Enter Password">
+                </div>
+                <div class="form-group">
+                    <button type="submit">Register</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal (Agent Login Form) -->
+    <div id="agentLoginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Agent Login</h2>
+            <form>
+                <div class="form-group">
+                    <label for="agentUsername">Agent Username</label>
+                    <input type="text" id="agentUsername" placeholder="Enter Username">
+                </div>
+                <div class="form-group">
+                    <label for="agentPassword">Password</label>
+                    <input type="password" id="agentPassword" placeholder="Enter Password">
+                </div>
+                <div class="form-group">
+                    <button type="submit">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal (Contact Us) -->
+    <div id="contactUsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Contact Us</h2>
+            <div class="contact-info">
+                <p>Email: support@irctc.com</p>
+                <p>Phone: +91-1800-123-456</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get modal elements
+        var loginModal = document.getElementById("loginModal");
+        var registerModal = document.getElementById("registerModal");
+        var agentLoginModal = document.getElementById("agentLoginModal");
+        var contactUsModal = document.getElementById("contactUsModal");
+        var loginBtn = document.getElementById("loginBtn");
+        var registerBtn = document.getElementById("registerBtn");
+        var agentLoginBtn = document.getElementById("agentLoginBtn");
+        var contactUsBtn = document.getElementById("contactUsBtn");
+        var closeBtns = document.getElementsByClassName("close");
+
+        // Open Modals
+        loginBtn.onclick = function() {
+            loginModal.style.display = "block";
+        }
+        registerBtn.onclick = function() {
+            registerModal.style.display = "block";
+        }
+        agentLoginBtn.onclick = function() {
+            agentLoginModal.style.display = "block";
+        }
+        contactUsBtn.onclick = function() {
+            contactUsModal.style.display = "block";
+        }
+
+        // Close Modals
+        for (var i = 0; i < closeBtns.length; i++) {
+            closeBtns[i].onclick = function() {
+                loginModal.style.display = "none";
+                registerModal.style.display = "none";
+                agentLoginModal.style.display = "none";
+                contactUsModal.style.display = "none";
+            }
+        }
+
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            if (event.target == loginModal || event.target == registerModal || event.target == agentLoginModal || event.target == contactUsModal) {
+                loginModal.style.display = "none";
+                registerModal.style.display = "none";
+                agentLoginModal.style.display = "none";
+                contactUsModal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+
+
+
+<!-- Footer -->
+<footer style="background-color: #004080; color: white; text-align: center; padding: 20px 0; margin-top: 20px;">
+    <p>&copy; 2025 FastRail - Indian Railways. All Rights Reserved.</p>
+    <p>
+        <a href="javascript:void(0);" style="color: #ffcc00; text-decoration: none;">Privacy Policy</a> |
+        <a href="javascript:void(0);" style="color: #ffcc00; text-decoration: none;">Terms of Service</a>
+    </p>
+</footer>
+
+</html>

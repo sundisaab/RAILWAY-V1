@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>IRCTC eWallet</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f3;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .wallet-container {
+            max-width: 700px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.15);
+            text-align: center;
+        }
+        
+        h1 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        .wallet-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+        
+        .balance {
+            font-size: 26px;
+            font-weight: bold;
+            color: #27ae60;
+            margin: 25px 0;
+        }
+        
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .wallet-btn {
+            background-color: #2980b9;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .wallet-btn:hover {
+            background-color: #1f5c88;
+        }
+        
+        .history-box {
+            text-align: left;
+            background-color: #fafafa;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .history-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .history-item {
+            padding: 6px 0;
+            border-bottom: 1px solid #eee;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wallet-container">
+        <h1>IRCTC eWallet Balance</h1>
+        <img class="wallet-img" src="cde79566-a382-430b-b60e-dc6a0dfa086b.png" alt="eWallet Diagram">
+        <div class="balance">Available Balance: ₹1,500.00</div>
+
+        <div class="button-group">
+            <button class="wallet-btn">Recharge</button>
+            <button class="wallet-btn">Withdraw</button>
+            <button class="wallet-btn">Transaction History</button>
+        </div>
+
+        <div class="history-box">
+            <div class="history-title">Recent Transactions</div>
+            <div class="history-item">+ ₹500.00 – Recharge – 05 May 2025</div>
+            <div class="history-item">- ₹200.00 – Ticket Booking – 04 May 2025</div>
+            <div class="history-item">+ ₹1000.00 – Recharge – 02 May 2025</div>
+            <div class="history-item">- ₹300.00 – Ticket Booking – 01 May 2025</div>
+        </div>
+    </div>
+
+</body>
+
+</html>
